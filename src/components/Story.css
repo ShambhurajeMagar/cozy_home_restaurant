@@ -1,0 +1,94 @@
+.story-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.story-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.story-title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.story-text p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+.story-polaroid-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.polaroid {
+  background: white;
+  padding: 15px 15px 60px 15px;
+  box-shadow: var(--shadow-float);
+  transform: rotate(3deg);
+  max-width: 400px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--text-main);
+  transform: none; /* remove default handwritten rotate for polaroid */
+}
+
+.decorative-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 100px;
+  height: 25px;
+  background-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  z-index: 10;
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 900px) {
+  .story-section {
+    flex-direction: column;
+  }
+  .story-polaroid-container {
+    margin-top: 3rem;
+  }
+}

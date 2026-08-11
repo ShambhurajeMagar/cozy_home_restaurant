@@ -1,0 +1,56 @@
+.little-things-section {
+  padding: 8rem 2rem;
+  background-color: var(--olive);
+  color: var(--cream);
+  margin-top: 4rem;
+  position: relative;
+}
+
+/* Wavy top edge */
+.little-things-section::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background-size: 40px 40px;
+  background-image: radial-gradient(circle at 20px 0px, transparent 20px, var(--olive) 21px);
+}
+
+.little-things-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.thing-card {
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Subtle hand-drawn border effect */
+.thing-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px dashed rgba(249, 246, 240, 0.3);
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  pointer-events: none;
+}
+
+.thing-title {
+  color: var(--cream);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.thing-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}

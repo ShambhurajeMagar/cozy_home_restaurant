@@ -1,0 +1,143 @@
+.memory-section {
+  padding: 8rem 2rem;
+  overflow: hidden;
+}
+
+.memory-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.memory-title {
+  font-size: 3rem;
+}
+
+.scrapbook-container {
+  position: relative;
+  min-height: 500px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.scrapbook-item {
+  position: absolute;
+  transition: transform 0.4s ease;
+  box-shadow: var(--shadow-float);
+}
+
+.scrapbook-item:hover {
+  z-index: 20 !important;
+  transform: scale(1.05) !important;
+}
+
+/* Base Photo Styles */
+.photo {
+  background: white;
+  padding: 10px;
+  padding-bottom: 30px;
+}
+.photo img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+/* specific postioning */
+.bread-photo {
+  top: 50px; left: 10%;
+  transform: rotate(-4deg);
+  z-index: 5;
+}
+
+.coffee-photo {
+  top: 150px; right: 15%;
+  transform: rotate(6deg);
+  z-index: 6;
+}
+
+.note {
+  top: 300px; left: 40%;
+  background-color: var(--cream-dark);
+  padding: 2rem;
+  width: 250px;
+  transform: rotate(2deg);
+  z-index: 4;
+  color: var(--brown);
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.ticket {
+  top: 80px; left: 55%;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  padding: 1rem;
+  transform: rotate(-15deg);
+  z-index: 3;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  border-left: 2px dashed rgba(255,255,255,0.5);
+  border-right: 2px dashed rgba(255,255,255,0.5);
+}
+
+.note-small {
+  top: -20px; right: 40%;
+  background: white;
+  padding: 10px 15px;
+  font-size: 1.3rem;
+  transform: rotate(8deg);
+  z-index: 3;
+  color: var(--olive);
+}
+
+/* Tape and Pins */
+.tape {
+  position: absolute;
+  width: 80px;
+  height: 25px;
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(2px);
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tape-corner {
+  top: -5px;
+  left: -20px;
+  transform: rotate(-45deg);
+}
+
+.pin {
+  width: 12px;
+  height: 12px;
+  background-color: #A32A29;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  .scrapbook-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    min-height: auto;
+  }
+  .scrapbook-item {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: rotate(0) !important;
+  }
+}
